@@ -2,14 +2,15 @@
 {% load static %}
 {% block title %}Нова кампанія · VERUM{% endblock %}
 {% block content %}
-<section data-page="campaign_new">
+<section class="panel stack" data-page="campaign_new">
 <h1>Нова кампанія</h1>
-<p id="feedback" role="status" aria-live="polite"></p>
-<form method="post" id="form"><label>Назва <input name="name" required maxlength="150"></label>
+<p class="muted" id="feedback" role="status" aria-live="polite"></p>
+<form class="quiz-form" method="post" id="form"><label>Назва <input type="text" name="name" required maxlength="150"></label>
 <label>Шаблон <select name="template_id" id="templates" required></select></label>
 <fieldset><legend>Вигадані співробітники</legend><div id="targets"></div></fieldset>
 <button>Створити</button></form>
 </section>
-<script defer src="{% static 'js/api.js' %}"></script>
-<script defer src="{% static 'js/a/pages.js' %}"></script>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/a/pages.js' %}"></script>
 {% endblock %}

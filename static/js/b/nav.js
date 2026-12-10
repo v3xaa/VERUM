@@ -41,6 +41,16 @@ function paintNav(role) {
     if (path === item.href) link.setAttribute("aria-current", "page");
     nav.append(link);
   });
+  if (role) {
+    const logout = el("button", "Вийти", "ghost");
+    logout.type = "button";
+    logout.addEventListener("click", () => {
+      Api.logout();
+      paintNav(null);
+      window.location.assign("/");
+    });
+    nav.append(logout);
+  }
 }
 
 async function currentUser() {
@@ -54,3 +64,7 @@ async function currentUser() {
 
 paintNav(null);
 currentUser().then((user) => paintNav(roleOf(user)));
+
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) window.location.reload();
+});

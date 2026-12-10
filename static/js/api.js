@@ -6,6 +6,7 @@
 
     function logout() {
         Object.values(tokenKeys).forEach(key => localStorage.removeItem(key));
+        sessionStorage.removeItem('verum.training.attempt');
     }
 
     function storeTokens(tokens) {
@@ -15,9 +16,13 @@
 
     async function send(method, url, body, access) {
         const headers = { Accept: "application/json" };
-        if (body !== undefined) headers["Content-Type"] = "application/json";
+        const options = { method, headers };
+        if (body !== undefined && !["GET", "HEAD"].includes(method.toUpperCase())) {
+            headers["Content-Type"] = "application/json";
+            options.body = JSON.stringify(body);
+        }
         if (access) headers.Authorization = "Bearer " + access;
-        return fetch(url, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+        return fetch(url, options);
     }
 
     async function parse(response) {
@@ -27,6 +32,7 @@
         const message = data?.detail || Object.values(data || {}).flat().join(" ");
         const error = new Error(message || "Не вдалося виконати запит.");
         error.status = response.status;
+        error.data = data;
         throw error;
     }
 

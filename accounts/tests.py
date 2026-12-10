@@ -115,5 +115,117 @@ class SeedDemoTests(TestCase):
         self.assertEqual(Company.objects.count(), 1)
         self.assertEqual(User.objects.count(), 8)
         self.assertEqual(EmailTemplate.objects.count(), 3)
-        self.assertTrue(all(not user.has_usable_password() for user in User.objects.filter(is_demo=True)))
+        generated = User.objects.filter(is_demo=True, username__startswith="seed-employee-")
+        self.assertEqual(generated.count(), 5)
+        self.assertTrue(all(not user.has_usable_password() for user in generated))
+        training_employee = User.objects.get(username="training-employee@test.local")
+        self.assertTrue(training_employee.is_demo)
+        self.assertTrue(training_employee.check_password(PASSWORD))
         self.assertTrue(User.objects.get(role="platform_admin").is_superuser)
+
+    @patch("accounts.management.commands.seed_demo.getpass", return_value=PASSWORD)
+    def test_seed_loads_all_fixtures_and_preserves_existing_demo_data(self, read_password):
+        from academy.models import Article, Question, Quiz
+        from campaigns.models import EmailTemplate
+        from training.models import TrainingAttempt, TrainingEmail
+
+        call_command("seed_demo", stdout=StringIO())
+        self.assertEqual(
+            [model.objects.count() for model in (Article, Quiz, Question, TrainingEmail, EmailTemplate)],
+            [6, 2, 12, 12, 3],
+        )
+        employee = User.objects.get(username="training-employee@test.local")
+        original_password_hash = employee.password
+        employee.is_demo = False
+        employee.points = 30
+        employee.save(update_fields=["is_demo", "points"])
+        attempt = TrainingAttempt.objects.create(user=employee, total=8, correct=3)
+        article = Article.objects.first()
+        Article.objects.filter(pk=article.pk).update(title="Оновлений навчальний матеріал")
+        missing_email = TrainingEmail.objects.first()
+        TrainingEmail.objects.filter(pk=missing_email.pk).delete()
+        template = EmailTemplate.objects.first()
+        EmailTemplate.objects.filter(pk=template.pk).update(is_active=False)
+
+        call_command("seed_demo", stdout=StringIO())
+
+        self.assertEqual(read_password.call_count, 3)
+        employee.refresh_from_db()
+        attempt.refresh_from_db()
+        article.refresh_from_db()
+        template.refresh_from_db()
+        self.assertTrue(employee.is_demo)
+        self.assertEqual(employee.password, original_password_hash)
+        self.assertEqual(employee.points, 30)
+        self.assertEqual((attempt.total, attempt.correct), (8, 3))
+        self.assertEqual(article.title, "Оновлений навчальний матеріал")
+        self.assertFalse(template.is_active)
+        self.assertEqual(TrainingEmail.objects.count(), 12)
+
+
+class FrontendIntegrationTests(TestCase):
+    def test_part_a_and_part_b_share_one_api_script(self):
+        for path in ("/login/", "/dashboard/", "/training/", "/my-results/"):
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertContains(response, 'src="/static/js/api.js"', count=1)
+                self.assertContains(response, 'src="/static/js/b/nav.js"', count=1)
+
+
+@override_settings(SIMPLE_JWT={"SIGNING_KEY": TEST_SECRET})
+class DemoWorkflowTests(APITestCase):
+    @patch("accounts.management.commands.seed_demo.getpass", return_value=PASSWORD)
+    def test_both_modes_contribute_to_same_seed_employee(self, read_password):
+        from training.models import TrainingEmail
+
+        call_command("seed_demo", stdout=StringIO())
+        employee = User.objects.get(username="training-employee@test.local")
+
+        def login(username):
+            response = self.client.post(
+                "/api/auth/login/", {"username": username, "password": PASSWORD}, format="json"
+            )
+            self.assertEqual(response.status_code, 200)
+            self.client.credentials(HTTP_AUTHORIZATION="Bearer " + response.data["access"])
+
+        def result():
+            response = self.client.get("/api/analytics/employees/")
+            self.assertEqual(response.status_code, 200)
+            return next(row for row in response.data if row["id"] == employee.pk)
+
+        login("company-admin@test.local")
+        template = self.client.get("/api/templates/").data[0]
+        campaign = self.client.post(
+            "/api/campaigns/",
+            {"name": "Демонстрація", "template_id": template["id"], "employee_ids": [employee.pk]},
+            format="json",
+        )
+        self.assertEqual(campaign.status_code, 201)
+        launch = self.client.post(f"/api/campaigns/{campaign.data['id']}/send/")
+        self.assertEqual(launch.status_code, 200)
+        self.client.credentials()
+        self.assertEqual(self.client.get(launch.data["targets"][0]["click_url"]).status_code, 200)
+
+        login("company-admin@test.local")
+        before = result()
+        self.assertEqual((before["r_a"], before["r_b"], before["risk_score"]), (100, None, 100))
+
+        login(employee.username)
+        attempt = self.client.post("/api/training/attempts/", {}, format="json")
+        self.assertEqual(attempt.status_code, 201)
+        self.assertEqual(len(attempt.data["emails"]), 8)
+        for index, example in enumerate(attempt.data["emails"]):
+            correct = TrainingEmail.objects.get(pk=example["id"]).is_phishing
+            answer = self.client.post(
+                f"/api/training/attempts/{attempt.data['attempt_id']}/answers/",
+                {"email_id": example["id"], "is_phishing": correct if index < 6 else not correct},
+                format="json",
+            )
+            self.assertEqual(answer.status_code, 200)
+        self.assertEqual(answer.data["summary"], {"total": 8, "correct": 6})
+        self.assertEqual(self.client.get("/api/training/me/").data["points"], 60)
+
+        login("company-admin@test.local")
+        after = result()
+        self.assertEqual((after["r_a"], after["r_b"], after["risk_score"], after["level"]),
+                         (100, 25, 77.5, "high"))

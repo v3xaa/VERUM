@@ -1,5 +1,6 @@
 const app = document.getElementById("app");
 const STORAGE_KEY = "verum.training.attempt";
+let ownerId;
 
 currentUser().then((user) => {
   const role = roleOf(user);
@@ -11,6 +12,7 @@ currentUser().then((user) => {
     app.append(link);
     return;
   }
+  ownerId = user.id;
   const saved = readAttempt();
   if (saved) paintAttempt(saved);
   else paintStart();
@@ -18,14 +20,17 @@ currentUser().then((user) => {
 
 function readAttempt() {
   try {
-    return JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null");
+    const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null");
+    if (saved?.ownerId === ownerId) return saved.attempt;
   } catch (error) {
-    return null;
+    // An invalid or legacy entry cannot be resumed.
   }
+  sessionStorage.removeItem(STORAGE_KEY);
+  return null;
 }
 
 function saveAttempt(attempt) {
-  sessionStorage.setItem(STORAGE_KEY, JSON.stringify(attempt));
+  sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ ownerId, attempt }));
 }
 
 function paintStart() {

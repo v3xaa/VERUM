@@ -176,10 +176,11 @@
             targets.replaceChildren();
             for (const target of campaign.targets) {
                 const item = node("article");
+                item.className = "letter";
                 item.append(node("h3", target.name), node("p", target.status === "sent" ? "Без дії" : statuses[target.status]));
                 if (target.click_url) {
                     const message = node("p", target.rendered_body);
-                    message.style.whiteSpace = "pre-wrap";
+                    message.className = "letter-body";
                     item.append(node("strong", target.rendered_subject), message,
                         link(target.click_url, "Переглянути приклад"), " · ",
                         link(target.report_url, "Змоделювати повідомлення"));

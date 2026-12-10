@@ -2,11 +2,12 @@
 {% load static %}
 {% block title %}Кампанія · VERUM{% endblock %}
 {% block content %}
-<section data-page="campaign_detail">
+<section class="panel stack" data-page="campaign_detail">
 <h1>Кампанія</h1>
-<p id="feedback" role="status" aria-live="polite"></p>
-<div id="overview"></div><button id="send" hidden>Запустити локальну симуляцію</button><section id="targets"></section>
+<p class="muted" id="feedback" role="status" aria-live="polite"></p>
+<div id="overview"></div><button id="send" hidden>Запустити локальну симуляцію</button><section class="stack" id="targets"></section>
 </section>
-<script defer src="{% static 'js/api.js' %}"></script>
-<script defer src="{% static 'js/a/pages.js' %}"></script>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/a/pages.js' %}"></script>
 {% endblock %}
