@@ -1,0 +1,12 @@
+{% extends part_a_base %}
+{% load static %}
+{% block title %}Аналітика · VERUM{% endblock %}
+{% block content %}
+<section data-page="analytics">
+<h1>Аналітика</h1>
+<p id="feedback" role="status" aria-live="polite"></p>
+<div id="overview"></div><h2>Оцінки співробітників</h2><div id="employee-risk"></div>
+</section>
+<script defer src="{% static 'js/api.js' %}"></script>
+<script defer src="{% static 'js/a/pages.js' %}"></script>
+{% endblock %}

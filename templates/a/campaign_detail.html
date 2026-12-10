@@ -1,0 +1,12 @@
+{% extends part_a_base %}
+{% load static %}
+{% block title %}Кампанія · VERUM{% endblock %}
+{% block content %}
+<section data-page="campaign_detail">
+<h1>Кампанія</h1>
+<p id="feedback" role="status" aria-live="polite"></p>
+<div id="overview"></div><button id="send" hidden>Запустити локальну симуляцію</button><section id="targets"></section>
+</section>
+<script defer src="{% static 'js/api.js' %}"></script>
+<script defer src="{% static 'js/a/pages.js' %}"></script>
+{% endblock %}

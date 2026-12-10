@@ -1,0 +1,20 @@
+{% extends part_a_base %}
+{% load static %}
+{% block title %}Співробітники · VERUM{% endblock %}
+{% block content %}
+<section data-page="employees">
+<h1>Співробітники</h1>
+<p id="feedback" role="status" aria-live="polite"></p>
+<form method="post" id="employee-form"><h2 id="form-title">Додати співробітника</h2>
+<label>Ім’я <input name="first_name" maxlength="150"></label>
+<label>Прізвище <input name="last_name" maxlength="150"></label>
+<label>Адреса <input name="email" type="email" maxlength="150" required></label>
+<label>Посада <input name="position" maxlength="100"></label>
+<label>Пароль <input name="password" type="password" autocomplete="new-password" required></label>
+<button>Зберегти</button> <button type="reset">Скасувати</button></form>
+<form method="post" id="demo-form"><label>Кількість демо-акаунтів <input name="count" type="number" required min="1" max="20" value="5"></label>
+<button>Згенерувати</button></form><ul id="employees"></ul>
+</section>
+<script defer src="{% static 'js/api.js' %}"></script>
+<script defer src="{% static 'js/a/pages.js' %}"></script>
+{% endblock %}

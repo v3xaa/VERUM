@@ -1,0 +1,14 @@
+{% extends part_a_base %}
+{% load static %}
+{% block title %}Вхід · VERUM{% endblock %}
+{% block content %}
+<section data-page="login">
+<h1>Вхід</h1>
+<p id="feedback" role="status" aria-live="polite"></p>
+<form method="post" id="form"><label>Ім’я користувача <input name="username" required autocomplete="username"></label>
+<label>Пароль <input name="password" type="password" required autocomplete="current-password"></label>
+<button>Увійти</button></form><p><a href="/register/">Зареєструвати компанію</a></p>
+</section>
+<script defer src="{% static 'js/api.js' %}"></script>
+<script defer src="{% static 'js/a/pages.js' %}"></script>
+{% endblock %}

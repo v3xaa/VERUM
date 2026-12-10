@@ -1,0 +1,13 @@
+{% load static %}
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}VERUM{% endblock %}</title>
+</head>
+<body>
+<header><nav aria-label="VERUM"><a href="/dashboard/">VERUM</a> · <a href="/login/">Вхід</a></nav></header>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

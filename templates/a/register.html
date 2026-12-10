@@ -1,0 +1,15 @@
+{% extends part_a_base %}
+{% load static %}
+{% block title %}Реєстрація компанії · VERUM{% endblock %}
+{% block content %}
+<section data-page="register">
+<h1>Реєстрація компанії</h1>
+<p id="feedback" role="status" aria-live="polite"></p>
+<form method="post" id="form"><label>Назва компанії <input name="company_name" maxlength="150" required></label>
+<label>Електронна адреса <input name="email" type="email" required autocomplete="email"></label>
+<label>Пароль <input name="password" type="password" required autocomplete="new-password"></label>
+<button>Зареєструвати</button></form><p><a href="/login/">Перейти до входу</a></p>
+</section>
+<script defer src="{% static 'js/api.js' %}"></script>
+<script defer src="{% static 'js/a/pages.js' %}"></script>
+{% endblock %}
