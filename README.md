@@ -37,3 +37,42 @@ recognize when users know they are taking a test. If a company uses only one tra
 
 
 > All simulations are conducted with participants' knowledge and use test inboxes only. We do not collect passwords or any other real user credentials
+
+## Запуск
+
+Потрібні Python 3.12 і залежності з `requirements.txt`. Секрети лише в `.env` (файл не комітиться).
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+cp .env.example .env
+.venv/bin/python manage.py migrate
+.venv/bin/python manage.py loaddata academy training_emails
+.venv/bin/python manage.py runserver
+```
+
+Після завантаження фікстур без реєстрації працюють:
+
+- `/` — головна
+- `/academy/` і `/academy/<slug>/` — шість статей
+- `/quizzes/` і `/quizzes/<id>/` — два квізи, 12 питань; результат рахується на сервері й ніде не зберігається
+- `/url-checker/` — власні правила для адреси; сайт за посиланням не відкривається
+
+Тренувальна скринька (`/training/`, `/my-results/`) доступна лише співробітнику з JWT. Вхід і акаунти компанії — частина А (`/api/auth/login/`). Поки її немає в цій гілці, сторінка скриньки пояснює, що потрібен вхід.
+
+`SAFE_BROWSING_API_KEY` можна лишити порожнім. Зовнішня перевірка викликається лише якщо на сторінці стоїть галочка. Без ключа відповідь має статус `not_configured`.
+
+## Тести
+
+```bash
+SECRET_KEY=change-me .venv/bin/python manage.py test academy training url_checker
+```
+
+## Як зібрано частину Б
+
+- Бали режиму Б: +10 за правильну відповідь через `accounts.services.add_points`.
+- Бейджі `first_steps`, `sharp_eye`, `perfect_round` рахуються з відповідей, окремої таблиці немає.
+- `training.services.get_mode_b_stats` повертає суму `total` і `correct` лише для завершених спроб. Цю функцію читає Risk Score частини А.
+- Набір із восьми листів у спробі не зберігається окремим полем: він стабільно виводиться з ідентифікатора спроби. Повторна відповідь на той самий лист дає 400, чужа спроба — 404.
+- Посилання в тренувальному листі не є клікабельними: видно підпис і адресу текстом.
+- Risk Score — навчальна метрика, не перевірена на реальних інцидентах. Низький результат перевірки адреси означає «явних ознак не знайдено», а не «посилання безпечне».

@@ -1,3 +1,9 @@
 from django.shortcuts import render
 
-# Create your views here.
+
+def training(request):
+    return render(request, "b/training.html")
+
+
+def my_results(request):
+    return render(request, "b/results.html")

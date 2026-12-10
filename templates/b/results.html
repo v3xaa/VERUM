@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Мої результати · VERUM{% endblock %}
+
+{% block content %}
+  <section class="panel">
+    <p class="kicker">Режим Б</p>
+    <h1>Мої результати</h1>
+    <div id="app" class="stack"><p class="muted">Завантажую…</p></div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/b/results.js' %}"></script>
+{% endblock %}
