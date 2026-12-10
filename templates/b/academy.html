@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Академія · VERUM{% endblock %}
+
+{% block content %}
+  <section class="panel">
+    <p class="kicker">Академія</p>
+    <h1>Матеріали</h1>
+    <div id="app" class="stack"><p class="muted">Завантажую статті…</p></div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/b/academy.js' %}"></script>
+{% endblock %}

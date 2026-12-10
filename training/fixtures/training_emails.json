@@ -1,0 +1,170 @@
+[
+  {
+    "model": "training.trainingemail",
+    "pk": 1,
+    "fields": {
+      "sender_name": "Служба безпеки Північного банку",
+      "sender_address": "security@pivnich-bank-alert.example",
+      "subject": "Доступ до рахунку призупинять о 18:00",
+      "body": "Ми зафіксували вхід з нового пристрою. Підтвердьте особу до 18:00, інакше доступ призупинять. Не заходьте в застосунок і не телефонуйте в банк: користуйтеся лише посиланням нижче.",
+      "link_label": "Підтвердити особу",
+      "link_display_url": "http://verify.pivnich-bank-alert.example/account",
+      "is_phishing": true,
+      "explanation": "Короткий дедлайн, чужий домен із зайвим словом alert і заборона перевірити банк звичайним способом."
+    }
+  },
+  {
+    "model": "training.trainingemail",
+    "pk": 2,
+    "fields": {
+      "sender_name": "Марина Коваль, HR",
+      "sender_address": "hr@verum-demo.example",
+      "subject": "Дати відпустки до п’ятниці",
+      "body": "До п’ятниці напишіть у відповіді дати відпустки на перший квартал. Окрему форму заповнювати не треба, посилань у листі немає. Якщо дати ще чорнові, надішліть приблизні.",
+      "link_label": "",
+      "link_display_url": "",
+      "is_phishing": false,
+      "explanation": "Внутрішня адреса, конкретне робоче прохання і жодного посилання. Так виглядає звичайне нагадування."
+    }
+  },
+  {
+    "model": "training.trainingemail",
+    "pk": 3,
+    "fields": {
+      "sender_name": "Доставка",
+      "sender_address": "customs@poshta-mita.example",
+      "subject": "Посилку затримано — сплатіть 86 грн",
+      "body": "Відправлення UA449120 затримане. Щоб кур’єр приїхав завтра, сплатіть мито протягом трьох годин. Після цього посилку повернуть відправнику.",
+      "link_label": "Сплатити мито",
+      "link_display_url": "http://pay.poshta-mita.example/ua449120",
+      "is_phishing": true,
+      "explanation": "Несподівана невелика оплата, короткий термін і домен, який лише нагадує службу доставки."
+    }
+  },
+  {
+    "model": "training.trainingemail",
+    "pk": 4,
+    "fields": {
+      "sender_name": "ІТ-підтримка",
+      "sender_address": "it@verum-demo.example",
+      "subject": "У суботу пошта буде недоступна з 9:00 до 11:00",
+      "body": "У суботу оновлюємо поштовий сервер. Пароль не змінюється, нікуди переходити не треба. Якщо після 11:30 пошта не відкриється, напишіть у вже знайомий чат підтримки.",
+      "link_label": "",
+      "link_display_url": "",
+      "is_phishing": false,
+      "explanation": "Конкретне вікно робіт, внутрішня адреса і пряме пояснення, що пароль чіпати не будуть."
+    }
+  },
+  {
+    "model": "training.trainingemail",
+    "pk": 5,
+    "fields": {
+      "sender_name": "Олег Бондар, директор",
+      "sender_address": "o.bondar@verum-demo-mail.example",
+      "subject": "Оплати рахунок до обіду, я на дзвінку",
+      "body": "Я на дзвінку і не можу говорити. Оплати рахунок на 48 600 грн до 13:00, реквізити нові. Нікому не пиши, поки я не вийду: домовленість ще не публічна.",
+      "link_label": "Відкрити рахунок",
+      "link_display_url": "http://docs.verum-demo-mail.example/invoice",
+      "is_phishing": true,
+      "explanation": "Ім’я схоже на керівника, але домен інший. Разом із поспіхом, новими реквізитами і проханням мовчати це підміна особи."
+    }
+  },
+  {
+    "model": "training.trainingemail",
+    "pk": 6,
+    "fields": {
+      "sender_name": "Календар",
+      "sender_address": "calendar@verum-demo.example",
+      "subject": "Ретро команди, четвер о 16:00",
+      "body": "Четвер, 16:00–16:45, кімната 3.2. Порядок денний: що спрацювало, що заважало, одна зміна на наступний тиждень. Якщо не можете бути, відхиліть зустріч у календарі, яким уже користуєтесь.",
+      "link_label": "",
+      "link_display_url": "",
+      "is_phishing": false,
+      "explanation": "Звичайна зустріч з внутрішньої адреси. Ніхто не просить пароль і не веде на новий сайт."
+    }
+  },
+  {
+    "model": "training.trainingemail",
+    "pk": 7,
+    "fields": {
+      "sender_name": "Програма подяки",
+      "sender_address": "rewards@bonus-office.example",
+      "subject": "Вам нараховано сертифікат на 2 000 грн",
+      "body": "За активність кварталу вам нараховано сертифікат. Щоб виплата не згоріла сьогодні ввечері, підтвердьте картку, якою отримуєте зарплату.",
+      "link_label": "Підтвердити картку",
+      "link_display_url": "http://claim.bonus-office.example/card",
+      "is_phishing": true,
+      "explanation": "Несподіваний приз, таймер і прохання підтвердити картку. Роботодавець не збирає дані картки листом."
+    }
+  },
+  {
+    "model": "training.trainingemail",
+    "pk": 8,
+    "fields": {
+      "sender_name": "Звіти",
+      "sender_address": "reports@verum-demo.example",
+      "subject": "Коротко за тиждень: три відкриті задачі",
+      "body": "Закрито 12 звернень. Ще відкриті інструкція для нових людей, список розсилки і дрібна помилка у формі відпустки. Дій з вашого боку не потрібно. Наступний такий лист буде в понеділок.",
+      "link_label": "",
+      "link_display_url": "",
+      "is_phishing": false,
+      "explanation": "Очікуваний внутрішній звіт без посилань і без термінової дії."
+    }
+  },
+  {
+    "model": "training.trainingemail",
+    "pk": 9,
+    "fields": {
+      "sender_name": "Сховище документів",
+      "sender_address": "docs@share-files-now.example",
+      "subject": "Вам відкрили спільний документ, увійдіть сьогодні",
+      "body": "Колега надав доступ до документа «Зарплати_березень». Сесія доступу закінчується сьогодні о 20:00. Увійдіть робочим паролем, інакше файл закриють.",
+      "link_label": "Відкрити документ",
+      "link_display_url": "http://login.share-files-now.example/doc",
+      "is_phishing": true,
+      "explanation": "Незнайомий домен просить робочий пароль і тисне дедлайном. Спільні файли відкривають у вже відомому сховищі компанії."
+    }
+  },
+  {
+    "model": "training.trainingemail",
+    "pk": 10,
+    "fields": {
+      "sender_name": "Олена Гриценко, бухгалтерія",
+      "sender_address": "accounting@verum-demo.example",
+      "subject": "Підтвердіть табель до середи",
+      "body": "Надіслала табель у нашу спільну таблицю, ту саму, що й минулого місяця. Позначте години до середи і напишіть мені, якщо рядок не ваш. Нових сайтів і паролів не потрібно.",
+      "link_label": "",
+      "link_display_url": "",
+      "is_phishing": false,
+      "explanation": "Лист із домену компанії про вже знайому таблицю. Немає нового посилання і прохання ввести пароль."
+    }
+  },
+  {
+    "model": "training.trainingemail",
+    "pk": 11,
+    "fields": {
+      "sender_name": "Служба відновлення",
+      "sender_address": "reset@mailbox-protect.example",
+      "subject": "Ваш пароль скинуть, якщо не підтвердите номер",
+      "body": "Хтось запросив зміну пароля пошти. Щоб це скасувати, підтвердьте номер телефону і поточний пароль за посиланням протягом 30 хвилин.",
+      "link_label": "Скасувати скидання",
+      "link_display_url": "http://secure.mailbox-protect.example/password",
+      "is_phishing": true,
+      "explanation": "Справжнє скасування не вимагає надіслати поточний пароль на чужий домен. Зайти в пошту можна самостійно."
+    }
+  },
+  {
+    "model": "training.trainingemail",
+    "pk": 12,
+    "fields": {
+      "sender_name": "Андрій Мельник",
+      "sender_address": "a.melnyk@verum-demo.example",
+      "subject": "Перенесу демо на 15:30",
+      "body": "Клієнт попросив пізніше. Демо буде о 15:30 у тій самій кімнаті, посилання на дзвінок не змінюється: воно вже є в запрошенні календаря. Якщо вам незручно, напишіть у відповідь.",
+      "link_label": "",
+      "link_display_url": "",
+      "is_phishing": false,
+      "explanation": "Колега з домену компанії переносить зустріч і не додає нової адреси. Відповідь на лист цього достатньо."
+    }
+  }
+]

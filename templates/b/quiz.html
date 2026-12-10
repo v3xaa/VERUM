@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Квіз · VERUM{% endblock %}
+
+{% block content %}
+  <section class="panel" id="app" data-quiz-id="{{ quiz_id }}">
+    <p class="muted">Завантажую питання…</p>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/b/quiz.js' %}"></script>
+{% endblock %}

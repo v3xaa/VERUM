@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Квізи · VERUM{% endblock %}
+
+{% block content %}
+  <section class="panel">
+    <p class="kicker">Квізи</p>
+    <h1>Перевірка без облікового запису</h1>
+    <p class="lede">Відповіді рахуються на сервері й одразу зникають. На ризик компанії вони не впливають.</p>
+    <div id="app" class="stack"><p class="muted">Завантажую квізи…</p></div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/b/quizzes.js' %}"></script>
+{% endblock %}
