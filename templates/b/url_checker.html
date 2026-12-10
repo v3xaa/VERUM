@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Перевірка адреси · VERUM{% endblock %}
+
+{% block content %}
+  <section class="panel">
+    <p class="kicker">Аналізатор</p>
+    <h1>Що видно з самої адреси</h1>
+    <p class="lede">Сервер не відкриває сторінку. Він дивиться лише на текст посилання.</p>
+    <form id="check-form" class="check-form">
+      <label for="url">Адреса</label>
+      <input id="url" name="url" type="text" inputmode="url" autocomplete="off" placeholder="https://" required>
+      <label class="check">
+        <input id="use-external" type="checkbox">
+        Надіслати посилання на зовнішню перевірку
+      </label>
+      <button type="submit">Перевірити</button>
+    </form>
+    <div id="report" class="stack"></div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/b/urlcheck.js' %}"></script>
+{% endblock %}

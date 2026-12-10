@@ -1,0 +1,13 @@
+{% extends part_a_base %}
+{% load static %}
+{% block title %}Аналітика · VERUM{% endblock %}
+{% block content %}
+<section class="panel stack" data-page="analytics">
+<h1>Аналітика</h1>
+<p class="muted" id="feedback" role="status" aria-live="polite"></p>
+<div id="overview"></div><h2>Оцінки співробітників</h2><div id="employee-risk"></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/a/pages.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Тренувальна скринька · VERUM{% endblock %}
+
+{% block content %}
+  <section class="panel">
+    <p class="kicker">Режим Б</p>
+    <h1>Тренувальна скринька</h1>
+    <p class="lede">Вісім листів. Для кожного оберіть фішинг або справжній лист. Правильна відповідь дає 10 балів.</p>
+    <div id="app" class="stack"><p class="muted">Перевіряю доступ…</p></div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/b/training.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends part_a_base %}
+{% block title %}Результат навчальної дії · VERUM{% endblock %}
+{% block content %}
+<section class="panel">
+<h1>Результат навчальної дії</h1>
+{% if action == "clicked" %}
+<h2>Ознаки підозрілого повідомлення</h2>
+<ul>{% for flag in red_flags %}<li>{{ flag }}</li>{% endfor %}</ul>
+{% endif %}
+{% if status == "reported" %}
+<p>Зафіксовано повідомлення про підозрілий приклад. Демо-акаунту нараховано 20 балів.</p>
+{% else %}
+<p>Першою дією зафіксовано перегляд навчального прикладу.</p>
+{% endif %}
+<p><a href="/campaigns/">До кампаній</a></p>
+</section>
+{% endblock %}

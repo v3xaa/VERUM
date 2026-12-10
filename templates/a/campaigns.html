@@ -1,0 +1,13 @@
+{% extends part_a_base %}
+{% load static %}
+{% block title %}Кампанії · VERUM{% endblock %}
+{% block content %}
+<section class="panel stack" data-page="campaigns">
+<h1>Кампанії</h1>
+<p class="muted" id="feedback" role="status" aria-live="polite"></p>
+<p><a href="/campaigns/new/">Створити кампанію</a></p><ul class="history" id="campaigns"></ul>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/a/pages.js' %}"></script>
+{% endblock %}

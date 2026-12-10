@@ -1,39 +1,63 @@
 # VERUM
 
 ## Team
+
 - Yeva Yefimova
 - Anastasiia Dziuba
 
-## About the Project
-VERUM is a web-based platform designed to help people recognize and avoid phishing attacks. No registration is required to access educational materials, check suspicious links, or take basic quizzes
-The platform also provides a dedicated section for companies. Company administrators can register their organization, create employee accounts, and launch phishing simulation campaigns. They can then monitor employee responses and see who
-interacted with simulated phishing emails.
-Our target audience includes small and medium-sized businesses that do not have their own cybersecurity departments, as well as individuals who want to learn how to distinguish phishing emails from legitimate ones.
+VERUM is a university web programming project that teaches people to recognize phishing. Visitors can read articles, take quizzes, and inspect suspicious URLs. Companies can manage employee accounts, run local learning exercises, and review training activity and risk scores.
 
-## User Roles
-- **Guest (no registration required):** Can read educational materials about phishing, check suspicious links, and take basic quizzes.
-- **Employee:** Can practice in a simulated inbox, earn points and badges, track personal results, and report suspicious emails.
-- **Company Administrator:** Can register a company, create employee accounts, select email templates, launch simulation campaigns, and view statistics and risk scores. Has access only to their company's data.
-- **Platform Administrator:** Manages registered companies (including the ability to suspend them), adds educational materials and email templates, and configures global platform settings.
+## Features and access
 
-## Core Features
-**Available to Everyone (No Registration Required):**
-- Educational articles about phishing with interactive mini-quizzes
-- Suspicious link checker with explanations of potential security risks
-- Basic knowledge tests
-**Company Features:**
-- Company registration and employee account management
-- **Mode A – Realistic Phishing Simulations:** The administrator selects an email template and adds campaign recipients manually or generates fake recipients for testing. Each recipient receives an email containing a unique tracking link.
-- **Mode B – Training Inbox:** Employees review emails and decide whether each one is legitimate or a phishing attempt. Correct answers earn points.
-- **Campaign Statistics:** Tracks the number of emails sent, who clicked a link, who reported a phishing attempt, who did not respond, and employee training results.
-- **Risk Scoring:** Calculates an individual risk score for each employee, as well as an overall company risk level (low, medium, or high).
+- **Visitors** can browse the academy, take public quizzes, and check URLs. Quiz results are calculated on the server and are not stored.
+- **Employees** can classify fictional messages in the Mode B training inbox, earn points and badges, and view their results.
+- **Company administrators** can manage their own employees and run Mode A. Mode A displays inert examples in the app for fictional `@test.local` accounts. Explicit local demo actions record a simulated view or report. The first action counts, and a first report awards 20 points. The app does not deliver simulation email or request credentials through training messages.
+- **Platform administrators** use Django Admin to manage learning content and block companies. Django Admin uses a separate login session.
 
-## Key Features & Project Highlights
-- **Two Training Modes:** Combines realistic phishing simulations with click tracking through unique tokens and an interactive training inbox with a points-based system.
-- **Risk Scoring System:** Combines results from both training modes. Realistic simulation results carry more weight because they better reflect real-world behavior, while training inbox results carry less weight since phishing attempts are easier to
-recognize when users know they are taking a test. If a company uses only one training mode, the risk score is calculated based solely on that mode.
-- **Link Analysis:** Combines custom security checks (lookalike domains, URL shorteners, suspicious domains, etc.) with integrations with third-party APIs.
-- **Data Isolation:** Each company can access only its own data.
+Risk Score weights Mode A at 70% and Mode B at 30% when both scores are available for an employee. When only one mode has data, that score is used on its own. The company view shows the mean of available employee scores and their coverage. This is a teaching metric.
 
+The URL checker never opens the submitted site. Its optional Safe Browsing integration sends the URL to the provider only when explicitly selected and configured. Leave the optional key empty for a fully local demo.
 
-> All simulations are conducted with participants' knowledge and use test inboxes only. We do not collect passwords or any other real user credentials
+## Local setup
+
+Use Python 3.12. On a fresh Windows checkout, run in PowerShell:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+```
+
+If the virtual environment and `.env` already exist, reuse them and skip their creation. Set `SECRET_KEY` in `.env` to a unique, randomly generated value and keep the file private. Never commit `.env` or `db.sqlite3`.
+
+```powershell
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py seed_demo
+.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
+```
+
+The first seed prompts for local passwords for the company admin, the platform admin, and the training employee. The command adds missing articles, quizzes, training messages, and campaign templates. Reruns preserve existing records and passwords. On databases seeded by the earlier version, the existing training employee is also marked eligible for Mode A.
+
+## Demo walkthrough
+
+1. At `http://127.0.0.1:8000/`, open an academy article and take a quiz. Try a fictional address in the URL checker with external checking off.
+2. Sign in at `/login/` as `company-admin@test.local`. Create a campaign including `training-employee@test.local` and two other fictional employees. Start it, use the local view action for the training employee, use the report action for a second employee, and leave the third untouched.
+3. In Analytics, check the campaign counts and the training employee’s Mode A risk. Sign out and sign in as `training-employee@test.local`. Complete the inbox and open My Results.
+4. Sign back in as the company admin. Analytics now shows both mode scores and the combined risk for the same employee.
+5. Sign in directly at `/admin/` as `platform-admin@test.local`. Block the demo company, confirm its access is rejected, then unblock it if the demo will be repeated.
+
+## Checks and tests
+
+```powershell
+.\.venv\Scripts\python.exe manage.py check
+.\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
+.\.venv\Scripts\python.exe manage.py test
+```
+
+Django runs tests on a separate test database. External URL checker calls in tests are mocked.
+
+If Node.js 20 or later is already available, run the separate browser-script regression tests with:
+
+```powershell
+node --test tests/frontend.test.mjs
+```

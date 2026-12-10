@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Стаття · VERUM{% endblock %}
+
+{% block content %}
+  <article class="panel" id="app" data-slug="{{ slug }}">
+    <p class="muted">Завантажую статтю…</p>
+  </article>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/b/article.js' %}"></script>
+{% endblock %}

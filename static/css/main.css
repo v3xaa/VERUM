@@ -1,0 +1,206 @@
+:root {
+  --bg: #100e16;
+  --panel: #1b1724;
+  --ink: #f7f2ff;
+  --muted: #b7adc9;
+  --line: #3c3350;
+  --lilac: #d8c6ff;
+  --lilac-deep: #8d6adf;
+  --bad: #ff9aaa;
+  --good: #9be3c0;
+  --focus: #f3e8ff;
+  font-family: "Segoe UI", "Avenir Next", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(141, 106, 223, 0.18), transparent 18rem),
+    var(--bg);
+}
+
+a { color: var(--lilac); }
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  background: var(--lilac);
+  color: #1a1028;
+  padding: 0.4rem 0.7rem;
+}
+
+.skip:focus { top: 0.6rem; }
+
+.site-header,
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.2rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+}
+
+.site-header { border-bottom: 1px solid var(--line); }
+
+.brand {
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+}
+
+#nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+}
+
+#nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+#nav a[aria-current="page"],
+#nav a:hover { color: var(--lilac); }
+
+.site-footer {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+main {
+  width: min(880px, calc(100% - 2rem));
+  margin: 1.5rem auto 2.5rem;
+}
+
+h1, h2 { font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+
+.kicker {
+  margin: 0 0 0.35rem;
+  color: var(--lilac);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lede { color: var(--muted); font-size: 1.05rem; max-width: 40rem; }
+
+.cards, .stack { display: grid; gap: 0.9rem; }
+
+.cards { margin-top: 1.4rem; }
+
+.card, .panel, .letter, .result {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 1.1rem 1.15rem;
+}
+
+.card {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card:hover { border-color: var(--lilac-deep); }
+
+.panel h1 { margin-top: 0.2rem; }
+
+.muted { color: var(--muted); }
+
+.check-form, .quiz-form { display: grid; gap: 0.7rem; margin-top: 1rem; }
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 0.75rem 0.8rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #120f18;
+}
+
+.check { display: flex; gap: 0.55rem; align-items: flex-start; color: var(--muted); }
+
+button {
+  justify-self: start;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.7rem 1.05rem;
+  background: var(--lilac);
+  color: #1a1028;
+  cursor: pointer;
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--lilac);
+  border: 1px solid var(--line);
+}
+
+button:disabled { opacity: 0.55; cursor: default; }
+
+.choice-row, .meta, .badge-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+.letter-body { white-space: pre-wrap; }
+
+.link-preview {
+  margin: 0.8rem 0;
+  padding: 0.75rem 0.8rem;
+  border-left: 3px solid var(--lilac-deep);
+  color: var(--muted);
+}
+
+.link-preview strong, .link-preview span { display: block; color: var(--ink); word-break: break-word; }
+
+.level, .badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  background: #2a2438;
+}
+
+.level-high { color: var(--bad); }
+.level-medium { color: #f0d39a; }
+.level-low { color: var(--good); }
+
+.result.is-correct { outline: 1px solid var(--good); }
+.result.is-wrong { outline: 1px solid var(--bad); }
+
+.history { list-style: none; margin: 0; padding: 0; }
+
+.history li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (min-width: 800px) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .choice-row button { flex: 1 1 100%; }
+}

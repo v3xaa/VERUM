@@ -1,0 +1,15 @@
+{% extends part_a_base %}
+{% load static %}
+{% block title %}Панель компанії · VERUM{% endblock %}
+{% block content %}
+<section class="panel stack" data-page="dashboard">
+<h1>Панель компанії</h1>
+<p class="muted" id="feedback" role="status" aria-live="polite"></p>
+<div id="overview"></div>
+<ul><li><a href="/employees/">Співробітники</a></li><li><a href="/campaigns/">Кампанії</a></li>
+<li><a href="/analytics/">Аналітика</a></li></ul>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/a/pages.js' %}"></script>
+{% endblock %}
